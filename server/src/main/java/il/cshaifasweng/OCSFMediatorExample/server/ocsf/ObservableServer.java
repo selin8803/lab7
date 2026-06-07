@@ -231,7 +231,7 @@ public class ObservableServer extends Observable
    * @param exception the exception raised.
    */
   protected synchronized void clientException(ConnectionToClient client,
-                                        Throwable exception)
+                                              Throwable exception)
   {
     setChanged();
     notifyObservers(CLIENT_EXCEPTION);
@@ -289,21 +289,11 @@ public class ObservableServer extends Observable
     notifyObservers(SERVER_STARTED);
   }
 
-  /**
-   * This method is used to handle messages coming from the client.
-   * Observers are notfied by receiveing the transmitted message.
-   * Note that, in this implementation, the information concerning
-   * the client that sent the message is lost.
-   * It can be overriden, but is still expected to call notifyObservers().
-   *
-   * @param message The message received from the client.
-   * @param client The connection to the client.
-   * @see com.lloseng.ocsf.server.ObservableOriginatorServer
-   */
+
   protected synchronized void handleMessageFromClient
-    (Object message, ConnectionToClient client)
+          (Object message, ConnectionToClient client)
   {
-     setChanged();
-     notifyObservers(message);
+    setChanged();
+    notifyObservers(message);
   }
 }
